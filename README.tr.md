@@ -1,144 +1,125 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/main/resources/META-INF/pluginIcon_dark.svg">
+  <img src="src/main/resources/META-INF/pluginIcon.svg" width="96" height="96" alt="FBX Diff Viewer ikonu">
+</picture>
+
 # FBX Diff Viewer
 
-[English](README.md) · **Türkçe**
+**`.fbx` modellerini Rider içinde 3D gör, iki sürümü yan yana karşılaştır.**
 
-`.fbx` dosyalarını 3D gösteren ve iki sürümü yan yana karşılaştıran, mesh bazında istatistik veren bir Rider eklentisi.
+[![Son sürüm](https://img.shields.io/github/v/release/sertacdincel-byte/rider-fbx-diff?label=s%C3%BCr%C3%BCm&color=3574F0)](https://github.com/sertacdincel-byte/rider-fbx-diff/releases/latest) ![Rider 2026.2+](https://img.shields.io/badge/Rider-2026.2%2B-6C707E)
 
-Eklenti yokken bir FBX dosyasının Git diff'i *"Cannot show diff for an unknown file type"* hatası verir. Eklentiyle:
+<a href="README.md">English</a> · <b>Türkçe</b>
 
-- **Diff** (Git log → Show Diff, Commit / Local Changes, Compare with Branch…, Compare Files): kameraları birlikte hareket eden iki 3D panel ve farkları gösteren bir istatistik tablosu açılır.
-- Bir `.fbx` dosyasını editörde **açınca** aynı görüntüleyici tek dosya için açılır.
+[Kurulum](#kurulum) · [Kullanım](#kullanım) · [Sorun giderme](#sorun-giderme) · [Değişiklikler](CHANGELOG.md)
 
-| Özellik | Ayrıntı |
+</div>
+
+<div align="center">
+  <img src="docs/images/diff.png" width="860" alt="Örnek bir modelin iki sürümü yan yana, altında istatistikler">
+  <br>
+  <sub>Örnek bir modelin iki sürümü yan yana, altında istatistikler</sub>
+</div>
+
+## Ne işe yarar
+
+Bir FBX dosyasının Git diff'i normalde *"Cannot show diff for an unknown file type"* hatasıyla biter. Bu eklenti onun yerine birlikte hareket eden iki 3D görünüm ve neyin değiştiğini söyleyen bir tablo açar: üçgenler, vertex'ler, kemikler, LOD'lar, materyaller ve animasyonlar.
+
+Her şey IDE'nin gömülü tarayıcısında, yerelde çalışır. Hiçbir veri bilgisayarından dışarı çıkmaz.
+
+## Özellikler
+
+| Özellik | Ne sağlar |
 |---|---|
-| 3D görünüm | Clay / Original / Normals gölgelendirme, wireframe, iskelet, zemin ızgarası, döndürme düzeltmesi, senkron kameralar, modeli ortalama (`F`), animasyon klibi oynatma |
-| Mesh tablosu | Üçgen, vertex (≈ Unity), benzersiz pozisyon, kemik, blend shape, UV set, materyal: eski → yeni, fark ve yüzde ile; sıralama, filtreleme, "sadece değişenler" |
-| LOD | `_LOD<n>` ekleri algılanır; araç çubuğunda LOD filtresi; LOD başına toplamlar (eki olmayan mesh'ler LOD0 sayılır) |
-| Diğer tablolar | Animasyon klipleri (süre, track sayısı), materyal kullanımı, dosya boyutu, FBX sürümü, export eden araç |
-| Etkileşim | Mesh satırına tıklayınca o mesh iki panelde de vurgulanır; LOD satırına tıklayınca sadece o seviye gösterilir; ayırıcı sürüklenebilir; yerleşim değiştirme (3D + istatistik / sadece 3D / sadece istatistik) |
+| **Yan yana 3D diff** | Bir `.fbx` dosyasının iki taraflı her diff'inde, kameraları senkron iki görünüm |
+| **Tek dosya görüntüleyici** | Editörde açılan `.fbx` için aynı görüntüleyici |
+| **Gölgelendirme ve katmanlar** | Clay, Original ve Normals gölgelendirme, wireframe, iskelet, zemin ızgarası, döndürme düzeltmesi |
+| **Mesh tablosu** | Üçgen, vertex (≈ Unity), benzersiz pozisyon, kemik, blend shape, UV set ve materyal: eski → yeni, fark ve yüzde ile; sıralama, filtreleme, "Only changed" |
+| **LOD özeti** | `_LOD<n>` ekleri algılanır; seviye başına toplamlar ve LOD filtresi |
+| **Animasyon ve materyaller** | Klip oynatma, klip süreleri ve track sayıları, materyal kullanımı |
 
-Her şey IDE'nin gömülü tarayıcısında, yerelde çalışır. Hiçbir veri makineden dışarı çıkmaz.
+## Gereksinimler
 
----
+| Ne | Sürüm ya da ayrıntı |
+|---|---|
+| **Rider** | 2026.2 (build 262) veya üstü |
+| **FBX dosyaları** | 7.x, binary ya da ASCII, dosya başına en fazla 256 MB |
+| **İşletim sistemi** | Windows 11'de geliştirildi. İşletim sistemine özel kod yok; macOS ve Linux denenmedi. |
 
 ## Kurulum
 
-### Eklenti deposundan (önerilen)
+### Önerilen: eklenti deposundan
 
-Güncellemeler IDE üzerinden otomatik gelir.
+Bir kez kur, güncellemeler Rider üzerinden kendiliğinden gelsin.
 
-1. Rider → **Settings → Plugins → ⚙ → Manage Plugin Repositories… → +** ile şu adresi ekle:
+1. Rider'da **Settings → Plugins** ekranını aç, üstteki **⚙** simgesine tıkla ve **Manage Plugin Repositories…** seç.
+2. **+** düğmesine bas, şu adresi yapıştır ve **OK** de:
+
    ```
    https://github.com/sertacdincel-byte/rider-fbx-diff/releases/latest/download/updatePlugins.xml
    ```
-2. **Marketplace** sekmesinde *FBX Diff Viewer* ara → **Install** → Rider'ı yeniden başlat.
-3. Kontrol: Git log'da bir FBX commit'i seç → dosyaya sağ tıkla → **Show Diff**. İki model yan yana açılmalı.
 
-Bu adres her zaman en yeni GitHub release'ini gösterir; o release'teki `updatePlugins.xml` de aynı release'in zip'ini işaret eder. Yeni sürümler normal eklenti güncellemesi olarak görünür.
+3. **Marketplace** sekmesinde **FBX Diff Viewer** ara ve **Install**'a bas.
+4. Rider'ı yeniden başlat.
 
-### Diskten
+**Çalışıyor mu?** Git log'da FBX değiştiren bir commit seç, dosyaya sağ tıkla ve **Show Diff** de. İki model yan yana açılmalı.
 
-[Releases](https://github.com/sertacdincel-byte/rider-fbx-diff/releases) sayfasından `FbxDiff-<sürüm>.zip` dosyasını indir (zip'i açma) → **Settings → Plugins → ⚙ → Install Plugin from Disk…** → zip'i seç → yeniden başlat. Bu yolla güncellemeler otomatik gelmez.
+<details>
+<summary><b>Zip dosyasından kurulum</b></summary>
 
-### Kaldırma
+<br>
+
+1. [Son sürümden](https://github.com/sertacdincel-byte/rider-fbx-diff/releases/latest) `FbxDiff-<sürüm>.zip` dosyasını indir. Zip'i açma.
+2. **Settings → Plugins → ⚙ → Install Plugin from Disk…** seç ve zip'i göster.
+3. Rider'ı yeniden başlat.
+
+Bu yolla güncellemeler kendiliğinden gelmez.
+
+</details>
+
+<details>
+<summary><b>Kaldırma</b></summary>
+
+<br>
 
 **Settings → Plugins → Installed → FBX Diff Viewer → Uninstall**, ardından Rider'ı yeniden başlat.
 
-### Uyumluluk
+</details>
 
-| | |
-|---|---|
-| IDE | Rider 2026.2 (build 262) ve sonrası. Rider 2026.2.3.1 ile derlendi ve kullanıldı. Aynı build'deki diğer IntelliJ tabanlı IDE'lerde çalışması beklenir ama denenmedi. |
-| İşletim sistemi | Windows 11'de geliştirildi. İşletim sistemine özel kod yok; macOS ve Linux denenmedi. |
-| FBX | 7.x binary ve ASCII (three.js `FBXLoader`'ın desteklediği aralık). Daha eski dosyalar o panelde okuma hatası gösterir. |
-| Dosya boyutu | Dosya başına en fazla 256 MB. |
+## Kullanım
 
-`until-build` tanımlı değil, yani Rider güncellenince eklenti devre dışı kalmaz. İleride bir Rider sürümü eklentiyi bozarsa o sürüme karşı yeniden derleyip (bkz. *Derleme*) yeni bir sürüm çıkarmak gerekir.
+- **İki sürümü karşılaştır:** Git log → **Show Diff**, Commit görünümü, **Compare with Branch…** ya da **Compare Files**.
+- **Tek dosyaya bak:** Bir `.fbx` dosyasını editörde aç.
+- **Mesh bul:** Tablodaki satırına tıkla, iki görünümde de vurgulanır.
+- **Tek bir LOD göster:** LOD tablosundaki satırına tıkla ya da araç çubuğundaki filtreyi kullan.
+- **Kamerayı sıfırla:** `F`'ye ya da **Frame**'e bas. Model yan yatıyorsa **Rotate**'i kullan.
+- **Yerleşimi değiştir:** Ayırıcıyı sürükle ya da 3D + istatistik, sadece 3D ve sadece istatistik arasında geç.
 
----
+## Bilmekte fayda var
+
+- Texture'lar yüklenmez, bu yüzden *Original* gölgelendirme yalnızca materyal renklerini gösterir.
+- "Vertices (≈Unity)" Unity'nin import sonrası sayısına yakındır ama birebir aynı değildir; vertex birleştirme gibi import ayarları Unity'nin sayısını değiştirebilir.
+- LOD eki olmayan mesh'ler LOD0 sayılır.
+- FBX'in üç yönlü merge'inde IDE'nin normal merge penceresi kullanılır.
 
 ## Sorun giderme
 
-| Belirti | Neden / çözüm |
+| Belirti | Çözüm |
 |---|---|
-| Diff hâlâ "Cannot show diff for an unknown file type" diyor | Eklenti etkin değil. **Settings → Plugins → Installed** altından kontrol et ve yeniden başlat. Başka bir eklenti `.fbx` uzantısını sahiplenmiş olabilir: **Settings → Editor → File Types** altında `*.fbx` **FBX** türüne ait olmalı. |
+| Diff hâlâ "Cannot show diff for an unknown file type" diyor | Eklentinin **Settings → Plugins → Installed** altında etkin olduğunu kontrol et ve yeniden başlat. **Settings → Editor → File Types** altında `*.fbx`, **FBX** türüne ait olmalı. |
 | 3D yerine düz binary diff açılıyor | Diff araç çubuğundaki görüntüleyici seçiminden **FBX model viewer**'ı seç. |
-| "3D preview unavailable: …" | Gömülü tarayıcıda WebGL başlatılamadı; istatistikler yine çalışır. **Help → Find Action → Registry…** aç, `ide.browser.jcef.gpu.disable` ayarının kapalı olduğundan emin ol ve yeniden başlat. Uzak masaüstü oturumları ve eski ekran kartı sürücüleri de buna yol açabilir. |
-| "FBX preview needs the embedded browser (JCEF)…" | IDE, JCEF içermeyen bir Java runtime ile çalışıyor. Paketle gelene geri dön: **Help → Find Action → Choose Boot Java Runtime for the IDE**. |
-| Bir panel "Receiving…" ya da "Parsing FBX…" yazısında kalıyor | Dosya çok büyük ya da alışılmadık. Log'a bak (aşağıda). |
-| "Could not read FBX: …" | Loader bu dosyayı desteklemiyor (örneğin FBX 6.x ya da bozuk bir export). |
-| Model yan yatmış görünüyor | Araç çubuğundaki **Rotate** seçeneğini kullan. |
-| *FBX Diff Viewer* Marketplace sekmesinde çıkmıyor | **Manage Plugin Repositories…** altındaki adresi ve makinenin github.com'a erişebildiğini kontrol et. |
+| "3D preview unavailable: …" | WebGL başlatılamadı; istatistikler yine çalışır. **Help → Find Action → Registry…** içinde `ide.browser.jcef.gpu.disable` kapalı olmalı, sonra yeniden başlat. Uzak masaüstü ve eski ekran kartı sürücüleri de buna yol açabilir. |
+| "…needs the embedded browser (JCEF)…" | IDE, JCEF içermeyen bir Java runtime ile çalışıyor. Paketle gelene geri dön: **Help → Find Action → Choose Boot Java Runtime for the IDE**. |
+| "Could not read FBX: …" | Dosya desteklenmiyor; örneğin FBX 6.x ya da bozuk bir export. |
+| Bir görünüm "Receiving…" ya da "Parsing FBX…" yazısında kalıyor | Dosya çok büyük ya da alışılmadık. Log'a bak. |
+| *FBX Diff Viewer* Marketplace sekmesinde çıkmıyor | **Manage Plugin Repositories…** altındaki adresi ve bilgisayarının github.com'a erişebildiğini kontrol et. |
 
-**Log'lar**: **Help → Show Log in Explorer** → `idea.log` dosyasında `com.bytelab.fbxdiff` ya da `FbxViewerPanel` ara.
-
----
+Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `com.bytelab.fbxdiff` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-fbx-diff/issues).
 
 ## Geliştirme
 
-### Derleme
+Derleme, sürüm çıkarma ve kodun nasıl çalıştığı: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (İngilizce). Sürümlerdeki değişiklikler: [CHANGELOG.md](CHANGELOG.md) (İngilizce).
 
-Gerekenler: bilgisayarda kurulu bir Rider (içindeki JBR `javac` sağlar) ve Node.js 18+. Gradle gerekmez.
-
-```powershell
-./build.ps1                                   # web paketi + Java + zip
-./build.ps1 -SkipWeb                          # commit'lenmiş viewer.html'i kullan
-./build.ps1 -RiderHome "D:\Apps\Rider"        # Rider farklı bir yerde kuruluysa
-./build.ps1 -RepositoryUrl https://host/path  # ayrıca updatePlugins.xml üret
-```
-
-Çıktı: `build/distributions/FbxDiff-<sürüm>.zip`; `-RepositoryUrl` verilirse ayrıca `updatePlugins.xml`. Script zip'in SHA-256 özetini de yazdırır.
-
-Java kodu, kurulu Rider'ın `lib/*` ve `plugins/jcef-plugin/lib/modules/*` jar'larına karşı derlenir; böylece her zaman derlendiği IDE ile uyumlu olur.
-
-### Sürüm çıkarma
-
-1. `src/main/resources/META-INF/plugin.xml` içindeki `<version>` değerini artır ve `<change-notes>`'a bir giriş ekle.
-2. `CHANGELOG.md`'ye `## <sürüm> — <tarih>` başlıklı bir bölüm ekle.
-3. Görüntüleyicide değişiklik yaptıysan `viewer.html`'in yeniden üretilmesi için `./build.ps1` çalıştır.
-4. `build/distributions/FbxDiff-<sürüm>.zip` dosyasını bir kez diskten kurup gerçek bir FBX diff'i ile dene.
-5. Commit'le, sonra `./release.ps1` çalıştır (release'i yayınlamadan önce GitHub'da incelemek için `-Draft` ekle).
-
-`release.ps1` çalışma ağacı temiz değilse, etiket zaten varsa ya da CHANGELOG'da o sürümün bölümü yoksa durur. Commit'lenmiş `viewer.html` ile derler, `HEAD`'i push'lar ve zip ile ona işaret eden `updatePlugins.xml` dosyasını içeren `v<sürüm>` GitHub release'ini oluşturur. Eklenti deposu adresini kullananlar hiçbir şey değiştirmeden güncellemeyi alır.
-
-### Klasör yapısı
-
-| Yol | İçerik |
-|---|---|
-| `src/main/java/com/bytelab/fbxdiff/` | Dosya türü, diff aracı, binary aracın yerine geçen substitutor, dosya editörü, JCEF paneli |
-| `src/main/resources/META-INF/plugin.xml` | Eklenti tanımı; JCEF modülleri `intellij.libraries.jcef` ve `intellij.platform.ui.jcef`'e bağımlı |
-| `src/main/resources/META-INF/THIRD_PARTY_NOTICES.txt` | Pakete gömülü three.js ve fflate lisansları; three.js güncellenince bunu da güncelle |
-| `src/main/resources/fbxdiff/viewer.html` | three.js gömülü, üretilmiş tek dosyalık görüntüleyici. Elle düzenleme; web derlemesini çalıştır |
-| `web/src/` | Görüntüleyici kaynağı (`viewer.js` ve `viewer.html` şablonu); `web/build.mjs` (esbuild) ile paketlenir |
-| `web/test/` | Tarayıcı test düzeneği (aşağıda) |
-
-### Rider'a nasıl bağlanıyor
-
-- `FbxFileType`, `*.fbx` uzantısını binary bir tür olarak kaydeder; böylece diff içerikleri bilinmeyen tür yerine binary `FileContent` olarak gelir.
-- `FbxDiffTool` (`com.intellij.diff.DiffTool`), iki tarafı FBX dosyası ya da boş (eklenmiş veya silinmiş dosya) olan diff isteklerini kabul eder.
-- `FbxDiffToolSubstitutor` (`com.intellij.diff.impl.DiffToolSubstitutor`), FBX isteklerinde Rider'ın binary görüntüleyicisinin yerine `FbxDiffTool`'u koyar; böylece kayıtlı diff aracı sıralaması onu gizleyemez.
-- `FbxFileEditorProvider`, `.fbx` dosyalarını tek dosya görüntüleyicide açar.
-- `FbxViewerPanel`, `viewer.html`'i bir `JBCefBrowser` içine yükler ve dosyanın byte'larını base64 parçalar halinde `FbxDiff.init / begin / chunk / end / empty / error` sayfa API'si üzerinden gönderir.
-
-### Görüntüleyiciyi IDE olmadan test etme
-
-`testdata/` klasörüne (git'e girmez) iki FBX dosyası koy, örneğin Git Bash ile:
-
-```bash
-git -C <repo> show <rev>:<path/to/model.fbx> > testdata/old.fbx
-```
-
-Sonra `node web/test/serve.mjs` çalıştırıp `http://127.0.0.1:47911/` adresini aç. Sorgu seçenekleri: `?a=old.fbx&b=new.fbx`, `?a=none` (eklenmiş dosya), `?mode=single&b=x.fbx`, `?dark=0`. Test düzeneği dosyaları eklentinin kullandığı sayfa API'sinin aynısıyla gönderir.
-
-### Bilinen sınırlar
-
-- Texture'lar yüklenmez (FBX'in içinde değil yanında dururlar); bu yüzden *Original* gölgelendirme yalnızca materyal renklerini gösterir.
-- "Vertices (≈Unity)", loader'ın üçgen listesindeki aynı pozisyon + normal + UV + renk gruplarını birleştirerek hesaplanır. Unity'nin import sonrası sayısına yakındır ama birebir değildir; vertex birleştirme ya da normal yeniden hesaplama gibi import ayarları Unity'nin sayısını değiştirebilir.
-- FBX için üç yönlü merge desteklenmez; IDE'nin normal merge penceresi kullanılır.
-- Derleme JetBrains Plugin Verifier'ı çalıştırmaz. Elle çalıştırmak için:
-  `java -jar verifier-cli-<sürüm>-all.jar check-plugin build/distributions/FbxDiff-<sürüm>.zip "<Rider klasörü>"`
-  ([verifier-cli release'leri](https://github.com/JetBrains/intellij-plugin-verifier/releases)).
-
----
-
-Pakete gömülü üçüncü taraf lisansları: [`THIRD_PARTY_NOTICES.txt`](src/main/resources/META-INF/THIRD_PARTY_NOTICES.txt).
+Pakete gömülü üçüncü taraf lisansları: [THIRD_PARTY_NOTICES.txt](src/main/resources/META-INF/THIRD_PARTY_NOTICES.txt).

@@ -1,21 +1,25 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/sertacdincel-byte/rider-fbx-diff">
   <id>com.bytelab.fbxdiff</id>
   <name>FBX Diff Viewer</name>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <vendor>Bytelab</vendor>
   <description><![CDATA[
-    <p>View FBX models in 3D inside the IDE and compare two revisions side by side.</p>
+    <p>View FBX models in 3D inside Rider, and compare two revisions side by side with statistics.</p>
     <ul>
-      <li><b>VCS diff</b> of an <code>.fbx</code> file (Git log, Show Diff, Compare with&hellip;) opens a two-pane 3D view
-        with synchronized cameras instead of <i>"Cannot show diff for an unknown file type"</i>.</li>
-      <li><b>Statistics with deltas</b>: per-mesh triangles, vertices (close to Unity's imported count), unique positions,
-        bones, blend shapes, UV sets and materials; a LOD summary, animation clips and material usage.</li>
-      <li><b>Opening</b> an <code>.fbx</code> file shows the same viewer for one file.</li>
-      <li>Clay, original and normal shading, wireframe, skeleton, LOD filter and animation clip playback.</li>
+      <li><b>3D diff:</b> any two-sided diff of an <code>.fbx</code> opens two views with synchronized cameras, instead of <i>"Cannot show diff for an unknown file type"</i>.</li>
+      <li><b>Statistics with deltas:</b> triangles, vertices (close to Unity's imported count), unique positions, bones, blend shapes, UV sets and materials per mesh, plus LOD totals, animation clips and material usage.</li>
+      <li><b>Single-file viewer:</b> open an <code>.fbx</code> in the editor to look at it.</li>
+      <li><b>View options:</b> clay, original and normals shading, wireframe, skeleton, LOD filter and animation playback.</li>
     </ul>
-    <p>Everything runs locally in the IDE's embedded browser. No data leaves the machine.</p>
+    <p><b>Getting started:</b> Select a commit that changed an FBX file in the Git log, right-click the file and choose <b>Show Diff</b>.</p>
+    <p><b>Requirements:</b> FBX 7.x files, binary or ASCII, up to 256 MB. Everything runs locally in the IDE's embedded browser; no data leaves the machine.</p>
+    <p><a href="https://github.com/sertacdincel-byte/rider-fbx-diff#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>1.0.1</b></p>
+    <ul>
+      <li>Clearer description, with links to the documentation.</li>
+    </ul>
     <p><b>1.0.0</b></p>
     <ul>
       <li>First release: FBX diff viewer, single-file viewer, mesh/LOD/animation/material statistics.</li>

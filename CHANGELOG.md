@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-28
+
+- Clearer description, with links to the documentation.
+
 ## 1.0.0 — 2026-11-05
 
 - First release.
