@@ -1,7 +1,7 @@
 <idea-plugin url="https://github.com/sertacdincel-byte/rider-fbx-diff">
-  <id>com.bytelab.fbxdiff</id>
+  <id>com.byte.fbxdiff</id>
   <name>FBX Diff Viewer</name>
-  <version>1.0.2</version>
+  <version>1.1.0</version>
   <vendor>BYTE</vendor>
   <description><![CDATA[
     <p>View FBX models in 3D inside Rider, and compare two revisions side by side with statistics.</p>
@@ -16,6 +16,10 @@
     <p><a href="https://github.com/sertacdincel-byte/rider-fbx-diff#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>1.1.0</b></p>
+    <ul>
+      <li>New plugin id, under the BYTE name. Rider sees this version as a new plugin and does not offer it as an update: install it once, then restart Rider. It takes the place of the older version.</li>
+    </ul>
     <p><b>1.0.2</b></p>
     <ul>
       <li>The vendor is now shown as BYTE.</li>
@@ -38,9 +42,9 @@
   </dependencies>
 
   <extensions defaultExtensionNs="com.intellij">
-    <fileType name="FBX" implementationClass="com.bytelab.fbxdiff.FbxFileType" fieldName="INSTANCE" extensions="fbx"/>
-    <diff.DiffTool implementation="com.bytelab.fbxdiff.FbxDiffTool"/>
-    <diff.impl.DiffToolSubstitutor implementation="com.bytelab.fbxdiff.FbxDiffToolSubstitutor"/>
-    <fileEditorProvider implementation="com.bytelab.fbxdiff.FbxFileEditorProvider"/>
+    <fileType name="FBX" implementationClass="com.byteplugins.fbxdiff.FbxFileType" fieldName="INSTANCE" extensions="fbx"/>
+    <diff.DiffTool implementation="com.byteplugins.fbxdiff.FbxDiffTool"/>
+    <diff.impl.DiffToolSubstitutor implementation="com.byteplugins.fbxdiff.FbxDiffToolSubstitutor"/>
+    <fileEditorProvider implementation="com.byteplugins.fbxdiff.FbxFileEditorProvider"/>
   </extensions>
 </idea-plugin>

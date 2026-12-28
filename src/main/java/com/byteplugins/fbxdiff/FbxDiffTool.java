@@ -1,4 +1,4 @@
-package com.bytelab.fbxdiff;
+package com.byteplugins.fbxdiff;
 
 import com.intellij.diff.DiffContext;
 import com.intellij.diff.FrameDiffTool;

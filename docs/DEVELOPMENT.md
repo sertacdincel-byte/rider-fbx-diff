@@ -31,7 +31,7 @@ The Java code compiles against the Rider installation's `lib/*` and `plugins/jce
 
 | Path | Contents |
 |---|---|
-| `src/main/java/com/bytelab/fbxdiff/` | File type, diff tool, binary-tool substitutor, file editor, JCEF panel |
+| `src/main/java/com/byteplugins/fbxdiff/` | File type, diff tool, binary-tool substitutor, file editor, JCEF panel |
 | `src/main/resources/META-INF/plugin.xml` | Descriptor; depends on the JCEF modules `intellij.libraries.jcef` and `intellij.platform.ui.jcef` |
 | `src/main/resources/META-INF/THIRD_PARTY_NOTICES.txt` | Licenses of the bundled three.js and fflate; update it when upgrading three.js |
 | `src/main/resources/fbxdiff/viewer.html` | Generated single-file viewer with three.js inlined. Do not edit; run the web build |

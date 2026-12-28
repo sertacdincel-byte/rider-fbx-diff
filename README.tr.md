@@ -64,6 +64,8 @@ Bir kez kur, güncellemeler Rider üzerinden kendiliğinden gelsin.
 3. **Marketplace** sekmesinde **FBX Diff Viewer** ara ve **Install**'a bas.
 4. Rider'ı yeniden başlat.
 
+**1.1.0'dan eski bir sürüm mü kurulu?** 1.1.0 yeni bir eklenti kimliği taşıdığı için Rider onu kendiliğinden güncellemez. Yukarıdaki adımları bir kez uygula, yeni sürüm eskisinin yerine geçer.
+
 **Çalışıyor mu?** Git log'da FBX değiştiren bir commit seç, dosyaya sağ tıkla ve **Show Diff** de. İki model yan yana açılmalı.
 
 <details>
@@ -116,7 +118,7 @@ Bu yolla güncellemeler kendiliğinden gelmez.
 | Bir görünüm "Receiving…" ya da "Parsing FBX…" yazısında kalıyor | Dosya çok büyük ya da alışılmadık. Log'a bak. |
 | *FBX Diff Viewer* Marketplace sekmesinde çıkmıyor | **Manage Plugin Repositories…** altındaki adresi ve bilgisayarının github.com'a erişebildiğini kontrol et. |
 
-Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `com.bytelab.fbxdiff` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-fbx-diff/issues).
+Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `fbxdiff` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-fbx-diff/issues).
 
 ## Geliştirme
 

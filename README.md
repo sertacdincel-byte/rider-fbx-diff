@@ -64,6 +64,8 @@ Set it up once, and updates arrive through Rider by themselves.
 3. In the **Marketplace** tab, search for **FBX Diff Viewer** and press **Install**.
 4. Restart Rider.
 
+**Have a version older than 1.1.0?** Rider does not update it by itself, because 1.1.0 has a new plugin id. Follow the steps above once; the new version takes the place of the old one.
+
 **Does it work?** Select a commit that changed an FBX file in the Git log, right-click the file and choose **Show Diff**. Two models should open side by side.
 
 <details>
@@ -116,7 +118,7 @@ Updates do not arrive by themselves this way.
 | A view stays at "Receiving…" or "Parsing FBX…" | The file is very large or unusual. Check the log. |
 | *FBX Diff Viewer* is not in the Marketplace tab | Check the address under **Manage Plugin Repositories…**, and that your computer can reach github.com. |
 
-Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `com.bytelab.fbxdiff` and [open an issue](https://github.com/sertacdincel-byte/rider-fbx-diff/issues).
+Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `fbxdiff` and [open an issue](https://github.com/sertacdincel-byte/rider-fbx-diff/issues).
 
 ## Development
 

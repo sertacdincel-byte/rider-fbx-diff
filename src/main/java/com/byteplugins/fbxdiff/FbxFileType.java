@@ -1,4 +1,4 @@
-package com.bytelab.fbxdiff;
+package com.byteplugins.fbxdiff;
 
 import com.intellij.icons.AllIcons;
 import com.intellij.openapi.fileTypes.FileType;

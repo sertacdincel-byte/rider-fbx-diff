@@ -1,4 +1,4 @@
-package com.bytelab.fbxdiff;
+package com.byteplugins.fbxdiff;
 
 import com.intellij.openapi.fileEditor.FileEditor;
 import com.intellij.openapi.fileEditor.FileEditorPolicy;
@@ -31,7 +31,7 @@ public final class FbxFileEditorProvider implements FileEditorProvider, DumbAwar
 
     @Override
     public @NotNull String getEditorTypeId() {
-        return "bytelab-fbx-viewer";
+        return "byte-fbx-viewer";
     }
 
     @Override
