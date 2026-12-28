@@ -1,8 +1,8 @@
 <idea-plugin url="https://github.com/sertacdincel-byte/rider-fbx-diff">
   <id>com.bytelab.fbxdiff</id>
   <name>FBX Diff Viewer</name>
-  <version>1.0.1</version>
-  <vendor>Bytelab</vendor>
+  <version>1.0.2</version>
+  <vendor>BYTE</vendor>
   <description><![CDATA[
     <p>View FBX models in 3D inside Rider, and compare two revisions side by side with statistics.</p>
     <ul>
@@ -16,6 +16,10 @@
     <p><a href="https://github.com/sertacdincel-byte/rider-fbx-diff#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-fbx-diff/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>1.0.2</b></p>
+    <ul>
+      <li>The vendor is now shown as BYTE.</li>
+    </ul>
     <p><b>1.0.1</b></p>
     <ul>
       <li>Clearer description, with links to the documentation.</li>
